@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corrida de Cavalos - Baralho Espanhol</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="container">
+    <header>
+      <h1>Corrida de Cavalos</h1>
+      <p>Baralho Espanhol - controle manual por naipe</p>
+    </header>
+
+    <section class="config">
+      <label for="trackSize">Quantidade de casas:</label>
+      <input type="number" id="trackSize" min="5" max="30" value="12" />
+      <button id="applyConfig">Aplicar</button>
+    </section>
+
+    <section class="game-layout">
+      <section class="race-track" id="raceTrack"></section>
+
+      <aside class="side-panel">
+        <h2>Avançar cavalo</h2>
+
+        <section class="controls">
+          <button class="suit-btn espadas" data-suit="espadas">⚔️ Espadas</button>
+          <button class="suit-btn ouros" data-suit="ouros">🪙 Ouros</button>
+          <button class="suit-btn bastos" data-suit="bastos">🪵 Paus</button>
+          <button class="suit-btn copas" data-suit="copas">🏺 Copas</button>
+        </section>
+
+        <section class="actions">
+          <button id="undoBtn">Desfazer última jogada</button>
+          <button id="resetBtn">Reiniciar corrida</button>
+        </section>
+      </aside>
+    </section>
+
+    <section class="status-box">
+      <h2>Status</h2>
+      <p id="statusText">Clique em um naipe para começar.</p>
+    </section>
+
+    <section class="history-box">
+      <h2>Histórico das cartas tiradas</h2>
+      <ol id="historyList"></ol>
+    </section>
+
+    <section class="betting-section">
+      <h2>Apostas dos Telespectadores</h2>
+      <p class="betting-subtitle">
+        Adicione as apostas em <strong>CP — Cavalos Points</strong>. Se repetir o mesmo nome no mesmo naipe, o valor será somado automaticamente.
+      </p>
+
+      <div class="betting-layout">
+        <form class="bet-form" id="betForm">
+          <h3>Adicionar aposta</h3>
+
+          <label for="bettorName">Nome do apostador:</label>
+          <input type="text" id="bettorName" placeholder="Ex: João" required />
+
+          <label for="betSuit">Naipe escolhido:</label>
+          <select id="betSuit" required>
+            <option value="espadas">⚔️ Espadas</option>
+            <option value="ouros">🪙 Ouros</option>
+            <option value="bastos">🪵 Paus</option>
+            <option value="copas">🏺 Copas</option>
+          </select>
+
+          <label for="betAmount">Valor da aposta em CP:</label>
+          <input type="number" id="betAmount" min="1" step="1" placeholder="Ex: 100" required />
+
+          <button type="submit" id="addBetBtn">Adicionar aposta</button>
+          <button type="button" id="clearBetsBtn">Limpar apostas</button>
+        </form>
+
+        <div class="odds-panel">
+          <h3>Odds automáticas</h3>
+
+          <div class="total-pool">
+            Total apostado:
+            <strong id="totalPool">0 CP</strong>
+          </div>
+
+          <div class="odds-grid">
+            <div class="odds-card espadas-card">
+              <span>⚔️ Espadas</span>
+              <strong id="totalEspadas">0 CP</strong>
+              <small>Odd: <b id="oddEspadas">0.00x</b></small>
+            </div>
+
+            <div class="odds-card ouros-card">
+              <span>🪙 Ouros</span>
+              <strong id="totalOuros">0 CP</strong>
+              <small>Odd: <b id="oddOuros">0.00x</b></small>
+            </div>
+
+            <div class="odds-card bastos-card">
+              <span>🪵 Paus</span>
+              <strong id="totalBastos">0 CP</strong>
+              <small>Odd: <b id="oddBastos">0.00x</b></small>
+            </div>
+
+            <div class="odds-card copas-card">
+              <span>🏺 Copas</span>
+              <strong id="totalCopas">0 CP</strong>
+              <small>Odd: <b id="oddCopas">0.00x</b></small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bets-list-box">
+        <h3>Lista de apostas</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Apostador</th>
+              <th>Naipe</th>
+              <th>Valor apostado</th>
+              <th>Possível retorno</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="betsTableBody">
+            <tr>
+              <td colspan="5" class="empty-bets">Nenhuma aposta adicionada ainda.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <section class="winner-modal" id="winnerModal">
+    <div class="casino-chips" id="casinoChips"></div>
+    <div class="confetti-area" id="confettiArea"></div>
+
+    <div class="winner-card">
+      <h2>🏆 VITÓRIA!</h2>
+      <p id="winnerMessage">Parabéns!</p>
+
+      <div class="winner-bettors-box">
+        <h3>Apostadores vencedores</h3>
+        <div id="winnerBettorsList"></div>
+      </div>
+
+      <button id="closeWinnerModal">Continuar</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
